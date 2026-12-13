@@ -1,0 +1,45 @@
+{
+ "repo": "arai-sarai-data/nakanuki",
+ "title": "中抜き率ランキング",
+ "title_en": "Pass-Through Ranking of Government Contracts",
+ "short": "中抜き率ランキング",
+ "short_en": "Pass-Through Ranking of Government Contracts",
+ "tagline": "国の事業費を受け取った団体が、そのお金をどれだけ別の会社へ回し（再委託）、どれだけ手元に残したか。行政事業レビューの「資金の流れ」を全事業でたどりました。",
+ "tagline_en": "How much of the money a first contractor receives is passed on to subcontractors, and how much it keeps — traced across every program in the government's review sheets.",
+ "color": "#e8590c",
+ "hashtags": [
+  "中抜き",
+  "再委託",
+  "行政事業レビュー"
+ ],
+ "langs": [
+  "ja",
+  "en",
+  "zh",
+  "ko",
+  "es"
+ ],
+ "search": {
+  "placeholder": "団体名・事業名・府省で検索",
+  "placeholder_en": "Search"
+ },
+ "about": {
+  "what": "行政事業レビュー見える化サイト（RSシステム）のCSVにある『支出先ブロックのつながり』と『支出情報』を使い、国から直接お金を受けた支出先ブロックが、次のブロックへいくら支出したかを事業ごとに計算します。",
+  "method": "再委託率＝（そのブロックから次のブロックへの支出額）÷（そのブロックが受けた額）。手元に残った額＝受けた額−次のブロックへの支出額。受けた額はブロックの合計支出額、次への支出はつながり表で結ばれたブロックの合計支出額。",
+  "notes": [
+   "手元に残った額は、その団体自身が行った業務の対価（人件費・管理費など）を含みます。不当な利益を意味しません。",
+   "レビューシートは各府省の記入によるもので、記入の仕方に差があります。",
+   "1つのブロックが複数の会社からなる場合、ブロック単位で計算しています。"
+  ]
+ },
+ "contact": "arai-sarai-data@proton.me",
+ "title_zh": "“中间抽成”率排行榜",
+ "tagline_zh": "拿到国家项目经费的团体，把多少钱转包出去、自己留下多少？我们追踪了行政事业审查的“资金流向”。",
+ "short_zh": "“中间抽成”率排行榜",
+ "title_ko": "중간 착복률 랭킹",
+ "tagline_ko": "국가 사업비를 받은 단체가 얼마를 재위탁하고 얼마를 남겼는지, 행정사업 리뷰의 ‘자금 흐름’을 전 사업에 걸쳐 추적했습니다.",
+ "short_ko": "중간 착복률 랭킹",
+ "title_es": "Ranking de intermediación en contratos públicos",
+ "tagline_es": "Cuánto del dinero recibido por el primer contratista se subcontrata y cuánto se queda, en todos los programas del gobierno.",
+ "short_es": "Ranking de intermediación en contratos públicos"
+}
