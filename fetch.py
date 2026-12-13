@@ -14,26 +14,31 @@ PAGE = "https://rssystem.go.jp/download-csv"
 TERMS = "https://rssystem.go.jp/terms"
 
 
+FILES = {"5-1": "https://rssystem.go.jp/files/%d/rs/5-1_RS_%d_支出先_支出情報.zip",
+         "5-2": "https://rssystem.go.jp/files/%d/rs/5-2_RS_%d_支出先_支出ブロックのつながり.zip"}
+
+
 def zip_for(year):
-    cands = ["%s/%d" % (PAGE, year)]
-    try:
-        cands += [u for u in oc.links(PAGE, r"\.zip") if str(year) in u]
-    except oc.DataError:
-        pass
-    for u in cands:
-        try:
-            b = oc.get(u, cache="rs_%d.zip" % year if year < dt.date.today().year else None, timeout=600)
-        except oc.DataError as e:
-            oc.log("skip", u, e)
-            continue
-        if b[:2] == b"PK":
-            return oc.unzip(b), u
-        html = oc.decode(b)
-        for z in oc.links(u, r"\.zip", html=html):
-            zb = oc.get(z, timeout=600)
-            if zb[:2] == b"PK":
-                return oc.unzip(zb), z
-    return None, None
+    """年度の 5-1・5-2 のZIPを取得して中身を返す（ZIPでない応答はキャッシュせずに捨てる）。"""
+    files = {}
+    for k, pat in FILES.items():
+        u = pat % (year, year)
+        cp = oc.RAW / "cache" / ("rs%s_%d.zip" % (k.replace("-", ""), year))
+        if cp.exists() and cp.read_bytes()[:2] == b"PK" and year < dt.date.today().year:
+            b = cp.read_bytes()
+        else:
+            try:
+                b = oc.get(u, timeout=600)
+            except oc.DataError as e:
+                oc.log("skip", u, e)
+                return None, None
+            if b[:2] != b"PK":
+                oc.log("ZIPではない応答", u, len(b))
+                return None, None
+            cp.parent.mkdir(parents=True, exist_ok=True)
+            cp.write_bytes(b)
+        files.update({k + "_" + n: v for n, v in oc.unzip(b).items()})
+    return files, PAGE + "/%d" % year
 
 
 def inner(files, key):
